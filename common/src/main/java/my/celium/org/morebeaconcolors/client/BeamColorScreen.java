@@ -1,5 +1,6 @@
 package my.celium.org.morebeaconcolors.client;
 
+import my.celium.org.morebeaconcolors.compat.ClientCompat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,12 +18,12 @@ import my.celium.org.morebeaconcolors.data.StyleCode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
+import my.celium.org.morebeaconcolors.compat.CompatScreen;
 import net.minecraft.client.gui.screens.inventory.BeaconScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.morebeaconcolors.compat.Pipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -42,7 +43,7 @@ import net.minecraft.util.Util;
  * locally on servers without the mod). Closing returns to the beacon, which
  * stays open. Client only.
  */
-public final class BeamColorScreen extends Screen {
+public final class BeamColorScreen extends CompatScreen {
     static final int TITLE_BAR = 20;
     static final int FOOTER = 28;
     static final int PREVIEW_W = 104;
@@ -371,7 +372,7 @@ public final class BeamColorScreen extends Screen {
                 setActiveColor(rgb, true);
             }
         });
-        hex.visible = style.mode().colors > 0;
+        ClientCompat.setVisible(hex, style.mode().colors > 0);
         addRenderableWidget(hex);
 
         int y = py() + panelH() - FOOTER + (FOOTER - FlatButton.HEIGHT) / 2;
@@ -544,7 +545,7 @@ public final class BeamColorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extract(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         int px = px();
         int py = py();
         int pw = panelW();
@@ -571,7 +572,7 @@ public final class BeamColorScreen extends Screen {
             mouseX = -1;
             mouseY = -1;
         }
-        super.extractRenderState(gfx, mouseX, mouseY, a);
+        extractWidgets(gfx, mouseX, mouseY, a);
         renderPreview(gfx, mouseX, mouseY);
         renderTiles(gfx, mouseX, mouseY);
         if (style.mode().colors > 0) {
@@ -605,8 +606,8 @@ public final class BeamColorScreen extends Screen {
         if (hex == null) {
             return;
         }
-        hex.visible = style.mode().colors > 0;
-        if (!hex.visible) {
+        ClientCompat.setVisible(hex, style.mode().colors > 0);
+        if (!ClientCompat.isVisible(hex)) {
             return;
         }
         Rect box = new Rect(x0() + font.width(tr("hex")) + 5, hexRowY(), 60, ROW_H);
@@ -714,7 +715,7 @@ public final class BeamColorScreen extends Screen {
         int w = x + u1 * size / 16 - x0;
         int h = y + v1 * size / 16 - y0;
         if (w > 0 && h > 0) {
-            gfx.blit(RenderPipelines.GUI_TEXTURED, texture, x0, y0, u0, v0, w, h, u1 - u0, v1 - v0, 16, 16,
+            gfx.blit(Pipelines.TEXTURED, texture, x0, y0, u0, v0, w, h, u1 - u0, v1 - v0, 16, 16,
                     0xFFFFFFFF);
         }
     }
@@ -732,7 +733,7 @@ public final class BeamColorScreen extends Screen {
         int scroll = (int) (ticks * 0.05 % 1 * tile);
         gfx.enableScissor(cx - core, top, cx + core, bottom);
         for (int ty = bottom + scroll - tile; ty > top - tile; ty -= tile) {
-            gfx.blit(RenderPipelines.GUI_TEXTURED, BEAM_TEXTURE, cx - core, ty, 0f, 0f, core * 2, tile, 16, 16,
+            gfx.blit(Pipelines.TEXTURED, BEAM_TEXTURE, cx - core, ty, 0f, 0f, core * 2, tile, 16, 16,
                     16, 16, 0xFF000000 | rgb);
         }
         gfx.disableScissor();

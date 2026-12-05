@@ -9,7 +9,7 @@ import my.celium.org.morebeaconcolors.data.BeamStyle;
 import my.celium.org.client.MycelTheme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractButton;
+import my.celium.org.morebeaconcolors.compat.CompatButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.HitResult;
  * the beacon window's top-right corner (left of it on narrow screens).
  * Client only.
  */
-public final class BeamButton extends AbstractButton {
+public final class BeamButton extends CompatButton {
     static final int SIZE = 22;
 
     private final BeaconScreen beacon;
@@ -87,10 +87,10 @@ public final class BeamButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extractButton(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         int x0 = getX();
         int y0 = getY();
-        boolean hot = isHoveredOrFocused();
+        boolean hot = highlighted();
         gfx.fill(x0, y0, x0 + SIZE, y0 + SIZE, hot ? 0xFF8A8A8A : MycelTheme.BORDER);
         gfx.fill(x0 + 1, y0 + 1, x0 + SIZE - 1, y0 + SIZE - 1, hot ? MycelTheme.BORDER : MycelTheme.SURFACE);
         Minecraft minecraft = Minecraft.getInstance();
