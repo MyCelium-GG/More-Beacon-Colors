@@ -30,7 +30,7 @@ public final class MoreBeaconColorsMod {
     /** Server messages in each player's language (assets/morebeaconcolors/lang). */
     public static final ModLang LANG = ModLang.of("morebeaconcolors", MoreBeaconColorsMod.class);
 
-    public static final ModMetadata META = ModMetadata.builder(ID, "More Beacon Colors", "1.4.1")
+    public static final ModMetadata META = ModMetadata.builder(ID, "More Beacon Colors", "1.4.2")
             .author("MyCelium")
             .website("https://www.curseforge.com/minecraft/mc-mods/more-beacon-colors")
             .updateUrl("https://wiki.mycelium-gg.org/updates/morebeaconcolors.json")
