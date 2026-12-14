@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/header.svg" alt="More Beacon Colors" width="100%">
-</p>
+![More Beacon Colors](docs/img/page/title.png)
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/more-beacon-colors"><img src="https://img.shields.io/curseforge/dt/1763485?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
@@ -13,26 +11,78 @@
   <a href="https://github.com/MyCelium-GG/More-Beacon-Colors/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MyCelium-GG/More-Beacon-Colors?style=flat-square&color=F2C14E" alt="License"></a>
 </p>
 
-<a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/d8b494990092/docs/img/banners/mycel-required.svg" alt="Mycel is required: this mod needs the Mycel library to run. Install Mycel next to it, for the same Minecraft version and loader. Download it from CurseForge." width="100%"></a>
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/morebeaconcolors/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
 
-![About the mod](https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/about-the-mod.svg)
+![A candy cane beacon beam, red and white stripes rising into the night sky, between rainbow and blue beams](docs/img/page/candy-cane.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/about.svg" alt="More Beacon Colors Any color for your beacon beam, picked from a menu in the beacon. A button beside the beacon screen opens it: solid colors from the 16 dyes or any custom color, gradients through as many colors as you like, rainbows, color cycles, pulses, rising stripes and drifting auroras, with a live preview, or one click on a preset like Candy Cane or Aurora. On a server with the mod, colors are saved with the world and every player with the mod sees them. On a server without it, they are kept on your computer and only you see them." width="100%">
+![What it does](docs/img/page/h-what-it-does.png)
 
-![Behavior](https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/behavior.svg)
+In vanilla you color a beacon beam by stacking stained glass on top of it. With this mod you open the beacon, click the color button and choose any color you like. No glass needed.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/behavior-box.svg" alt="The button: Open a beacon and a beacon button appears just outside the top-right corner of its window, over a strip in the beam's current color. Click it for the color menu. Back returns to the beacon. Styles:  Vanilla: no override, stained glass decides (the default). Solid: one color for the whole beam. Gradient: fades through 2 to 16 colors, the first at the bottom, the last at the top of the w" width="100%">
+You see the beam live while you change it, against a day or night sky. Colors are saved with the world.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/behavior-table.svg" alt="Behavior table: Server and client with the mod, Colors are saved with the world and everyone with the mod sees them.; Client with the mod, server without, Colors are kept in config/morebeaconcolors-local.json (per server address) and only you see them.; Client without the mod, Vanilla beams. Nothing to install to join." width="100%">
+![The color menu with a gradient selected and a live beam preview](docs/img/page/menu-gradient.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/behavior-box-2.svg" alt="On a server, a player can only color a beacon they have open (within 8 blocks, like the beacon menu). Colors of a beacon that was broken are forgotten. Where colors live:  <world>/data/morebeaconcolors.json on the server: one entry per colored beacon (dimension, position, style, colors as #RRGGBB). Hand-editable; a file that no longer parses is kept as .broken. config/morebeaconcolors-local.json o" width="100%">
+![Styles](docs/img/page/h-styles.png)
 
-![Anonymous stats](https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/anonymous-stats.svg)
+- **Solid**: one of 16 dye colors, 8 extra colors, or any color you pick
+- **Gradient**: 2 to 16 colors that fade from the bottom to the top
+- **Rainbow**: stripes that rise up the beam
+- **Color cycle**: the whole beam runs through every color
+- **Pulse**: the beam fades between your colors and back
+- **Stripes**: bands of your colors move up. Red and white makes a candy cane
+- **Aurora**: your colors drift in slow waves, like northern lights
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/anonymous-stats-box.svg" alt="More Beacon Colors sends anonymous stats (how many beams get colored, which modes, and errors in its own code) to its FastStats project through Mycel. It follows Mycel's choice exactly: the one-time screen in your own game, shareStats / shareErrors in config/mycel.json on servers." width="100%">
+The moving ones have three speeds.
 
-![Configuration](https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/configuration.svg)
+![Presets and sharing](docs/img/page/h-presets-and-sharing.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/configuration-table.svg" alt="Configuration table: enabled, true, Master switch (also toggleable live via Mycel.setEnabled).; showButton, true, Show the color button on the beacon screen (client).; allowAnimated, true, Allow animated beams: rainbow, cycle, pulse, stripes and aurora (server).; debug, false, Log color changes, syncing and clean-ups." width="100%">
+Don't want to build your own? Click a preset: Candy Cane, Christmas Lights, Aurora, Frost, Fire, Ocean, Sunset or Pride. You can copy a beam and paste it onto another beacon, or share its code in chat.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/More-Beacon-Colors/aad1089/docs/img/banners/configuration-box.svg" alt="Reload live with /mycel reload morebeaconcolors. A config screen is available from the mod list on Forge and NeoForge." width="100%">
+![The color menu with the Presets list open, and Copy and Paste below](docs/img/page/presets.png)
+
+![On servers](docs/img/page/h-on-servers.png)
+
+Every player with the mod sees the colors. Players without it can join as usual and see the normal beam. On a server without the mod you can still color beams, but only you see it.
+
+![How to install](docs/img/page/h-how-to-install.png)
+
+Put More Beacon Colors and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. To share your colors on a server, install it there and in your own game.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+![Settings](docs/img/page/h-settings.png)
+
+The settings are in `config/morebeaconcolors.json`. You can also change them in game: from the mod list, on Fabric with Mod Menu, or with `/mycel set morebeaconcolors`.
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | Master switch. On a server, `false` refuses new colors (players get a message). Saved colors are kept. |
+| `showButton` | `true` | Show the color button on the beacon screen. Client setting: turn it off if another mod puts something in the same corner. |
+| `allowAnimated` | `true` | Allow animated beams: Rainbow, Cycle, Pulse, Stripes and Aurora. Server setting: with `false`, players can still pick solid colors and gradients. |
+| `debug` | `false` | Write color changes, syncing and clean-ups to the game log (lines tagged `[debug]`). Handy when reporting a problem; leave it off otherwise. |
+
+![Anonymous stats](docs/img/page/h-anonymous-stats.png)
+
+More Beacon Colors can send anonymous stats and errors in its own code. In your own game a screen asks you first, and nothing is sent before you agree. On servers it is on unless the owner sets `shareStats` and `shareErrors` to `false` in `config/mycel.json`. Nothing is sent on the very first start. [What is sent](https://wiki.mycelium-gg.org/privacy#stats-morebeaconcolors)
+
+Every detail is on the wiki.
+
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/morebeaconcolors/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
+
+![More from MyCelium](docs/img/page/h-more-from-mycelium.png)
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/colored-nether-portal"><img src="docs/img/page/b-colored-nether-portals.png" alt="Colored Nether Portals" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/item-highlighter-mod"><img src="docs/img/page/b-itemhighlighter.png" alt="ItemHighlighter" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/better-pets"><img src="docs/img/page/b-better-pets.png" alt="Better Pets" height="45"></a>
+</p>
