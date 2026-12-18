@@ -18,10 +18,10 @@ final class ForgeSetup {
     private ForgeSetup() {
     }
 
-    static void start() {
+    static void start(ModLoadingContext context) {
         MoreBeaconColorsMod.init();
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+            context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory(
                             (Minecraft minecraft, Screen parent) -> ClientHooks.createConfigScreen(parent,
                                     MoreBeaconColorsMod.ID)));

@@ -15,7 +15,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
  */
 @Mod("morebeaconcolors")
 public final class MoreBeaconColorsForge {
-    public MoreBeaconColorsForge(@SuppressWarnings("unused") FMLJavaModLoadingContext context) {
+    public MoreBeaconColorsForge(FMLJavaModLoadingContext context) {
         if (!ModList.isLoaded("mycel")) {
             MissingMycel.logOnce();
             PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event -> {
@@ -28,6 +28,6 @@ public final class MoreBeaconColorsForge {
             }
             return;
         }
-        ForgeSetup.start();
+        ForgeSetup.start(context);
     }
 }
